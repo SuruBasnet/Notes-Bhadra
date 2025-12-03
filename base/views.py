@@ -2,12 +2,16 @@ from django.shortcuts import render, redirect
 from .models import Note,NoteType
 from django.contrib.auth.models import User
 from django.contrib.auth.hashers import make_password
+from django.contrib.auth import authenticate, login
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
+@login_required(login_url='login')
 def home_view(request):
     queryset = Note.objects.all()
     return render(request,'index.html',context={'notes':queryset})
 
+@login_required(login_url='login')
 def create_note_view(request):
     queryset = NoteType.objects.all()
     if request.method == 'POST':
@@ -32,6 +36,7 @@ def create_note_view(request):
         Note.objects.create(title=title,description=description,note_type=note_type_queryset)
     return render(request,'create_note.html',context={'note_types':queryset})
 
+@login_required(login_url='login')
 def edit_note_view(request,pk):
     note_queryset = Note.objects.get(id=pk)
     if request.method == 'POST':
@@ -50,6 +55,7 @@ def edit_note_view(request,pk):
     queryeset = NoteType.objects.all()
     return render(request,'edit_note.html',context={'note_types':queryeset, 'note':note_queryset})
 
+@login_required(login_url='login')
 def delete_note_view(request,pk):
     note_queryset = Note.objects.get(id=pk)
     note_queryset.delete()
@@ -76,3 +82,19 @@ def register_view(request):
             User.objects.create(username=username,email=email,password=hash_password)
 
     return render(request,'register.html')
+
+def login_view(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        user = authenticate(username=username,password=password)
+
+        if user != None:
+            login(request,user)
+            return redirect('home')
+        else:
+            error_message = 'Invalid credentials!'
+            return render(request,'login.html',context={'error':error_message})
+
+    return render(request,'login.html')

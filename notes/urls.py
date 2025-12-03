@@ -17,7 +17,7 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path
-from base.views import home_view,create_note_view,edit_note_view, delete_note_view, register_view
+from base.views import home_view,create_note_view,edit_note_view, delete_note_view, register_view, login_view
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -25,5 +25,6 @@ urlpatterns = [
     path("create/note/",create_note_view,name='create-note'),
     path("edit/note/<int:pk>/",edit_note_view,name='edit-note'),
     path("delete/note/<int:pk>/",delete_note_view,name='delete-note'),
-    path("register/",register_view,name='register')
+    path("register/",register_view,name='register'),
+    path("login/",login_view,name='login'),
 ]
