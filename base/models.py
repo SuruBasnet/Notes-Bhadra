@@ -10,3 +10,7 @@ class Note(models.Model):
     description = models.TextField()
     note_type = models.ForeignKey(NoteType,on_delete=models.SET_NULL,null=True)
     user = models.ForeignKey(User,on_delete=models.CASCADE,null=True)
+
+class UserOtp(models.Model):
+    otp = models.IntegerField()
+    user = models.ForeignKey(User,on_delete=models.CASCADE)

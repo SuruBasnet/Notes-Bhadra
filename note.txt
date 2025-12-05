@@ -1,0 +1,4 @@
+# Forget password flow
+- ask username of forgotten password user
+- check if a user with the username exist or not and if exists send otp(random 5 or 6 digits number) to the email of user and store (user and otp data) in db, if not the send error message
+- ask for otp and new password, check the otp in stored db if exists change the password of user with new password it not send error message otp invalid
